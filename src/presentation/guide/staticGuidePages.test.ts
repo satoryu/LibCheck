@@ -90,6 +90,16 @@ describe('public/guide/*.html', () => {
       expect(hrefs).toContain('/terms.html');
     });
 
+    it('「ほかの使い方ガイド」のリンク文言は、リンク先の GUIDE_PAGES の title と同じ（#197）', () => {
+      const links = [...load(slug).querySelectorAll('section.related a')].map((a) => [
+        a.getAttribute('href'),
+        a.textContent?.trim(),
+      ]);
+      expect(links).toEqual(
+        GUIDE_PAGES.filter((g) => g.slug !== slug).map((g) => [guideHref(g.slug), g.title]),
+      );
+    });
+
     it('CSP に反するインラインのスクリプト・イベントハンドラを使わない', () => {
       const doc = load(slug);
       const inlineScripts = [...doc.querySelectorAll('script')].filter(
@@ -103,6 +113,45 @@ describe('public/guide/*.html', () => {
     it('アプリにない機能を連想させる表現を使わない', () => {
       const text = load(slug).body.textContent ?? '';
       for (const word of FORBIDDEN) expect(text).not.toContain(word);
+    });
+  });
+  describe('#197: 検索される語（ISBN・横断）に向けて足した節', () => {
+    const h2s = (slug: string) =>
+      [...load(slug).querySelectorAll('article h2')].map((h) => h.textContent?.trim());
+    const sectionText = (slug: string, heading: string) => {
+      const h2 = [...load(slug).querySelectorAll('article h2')].find(
+        (h) => h.textContent?.trim() === heading,
+      );
+      let text = '';
+      for (let el = h2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+        text += el.textContent ?? '';
+      }
+      return text;
+    };
+
+    it('barcode: 「本のバーコード（ISBN）とは」の次に「ISBN で調べるメリット」を置き、ISBN からしか調べられないことを書く', () => {
+      const list = h2s('barcode');
+      expect(list[list.indexOf('本のバーコード（ISBN）とは') + 1]).toBe('ISBN で調べるメリット');
+      expect(sectionText('barcode', 'ISBN で調べるメリット')).toContain('ISBN からだけです');
+    });
+
+    it('nearby-libraries: 「1回の読み取りで、全部の図書館を確認」の次に「一般的な横断検索との違い」を置き、代わりの方法を案内する', () => {
+      const list = h2s('nearby-libraries');
+      expect(list[list.indexOf('1回の読み取りで、全部の図書館を確認') + 1]).toBe(
+        '一般的な横断検索との違い',
+      );
+      const doc = load('nearby-libraries');
+      const h2 = [...doc.querySelectorAll('article h2')].find(
+        (h) => h.textContent?.trim() === '一般的な横断検索との違い',
+      );
+      const links: string[] = [];
+      for (let el = h2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+        el.querySelectorAll('a').forEach((a) => links.push(a.getAttribute('href') ?? ''));
+      }
+      expect(links).toContain('https://calil.jp/');
+      expect(sectionText('nearby-libraries', '一般的な横断検索との違い')).toContain(
+        '書名やキーワードから本を探したいとき',
+      );
     });
   });
 });
