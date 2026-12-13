@@ -1,5 +1,5 @@
 /**
- * 使い方ガイド（#184）の一覧。本文は静的ページ `public/guide/{slug}.html`。
+ * 使い方ガイド（#184）の一覧。#197 で、検索される語（ISBN・横断）に合わせて見出しを変えた。本文は静的ページ `public/guide/{slug}.html`。
  *
  * トップ・市区町村ページからのリンクを、配信 HTML（functions/_shared/regionPageHtml.js）と
  * SPA の両方でここから作る。Functions からも import するため `@/` エイリアスは使わない。
@@ -23,13 +23,13 @@ export const GUIDE_PAGES: readonly GuidePage[] = [
   },
   {
     slug: 'barcode',
-    title: '本のバーコードを読むだけで、図書館の予約可否を確認する',
-    summary: '読み取り方と、結果の見方',
+    title: '図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる',
+    summary: 'ISBN の読み取り方と、結果の見方',
   },
   {
     slug: 'nearby-libraries',
-    title: '近くの図書館をまとめて登録して、一度に確認する',
-    summary: '自宅と職場の近くなど、複数の図書館をまとめて調べる',
+    title: '複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録',
+    summary: '自宅と職場の近くなど、市区町村をまたいで一度に調べる',
   },
 ];
 

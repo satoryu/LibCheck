@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>本のバーコードを読むだけで図書館の予約可否を確認する — LibCheck</title>
-  <meta name="description" content="本の裏表紙のバーコード（ISBN）をスマホで読み取るだけで、登録した図書館で借りられるか・予約できるかを確認する方法と、結果の見方を説明します。">
+  <title>図書館の本をISBNで調べる方法｜バーコードを読むだけ — LibCheck</title>
+  <meta name="description" content="ISBN（本の裏表紙のバーコード）で、図書館に本があるか・借りられるか・予約できるかを調べる方法。スマホでバーコードを読むだけで、登録した複数の図書館をまとめて確認できます。">
   <!-- 使い方ガイド（#184）。canonical は拡張子なしの URL（本番の Pages は .html を 308 で転送する）。 -->
   <link rel="canonical" href="https://libcheck.app/guide/barcode">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <meta name="theme-color" content="#00796B">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LibCheck">
-  <meta property="og:title" content="本のバーコードを読むだけで図書館の予約可否を確認する — LibCheck">
-  <meta property="og:description" content="本の裏表紙のバーコード（ISBN）をスマホで読み取るだけで、登録した図書館で借りられるか・予約できるかを確認する方法と、結果の見方を説明します。">
+  <meta property="og:title" content="図書館の本をISBNで調べる方法｜バーコードを読むだけ — LibCheck">
+  <meta property="og:description" content="ISBN（本の裏表紙のバーコード）で、図書館に本があるか・借りられるか・予約できるかを調べる方法。スマホでバーコードを読むだけで、登録した複数の図書館をまとめて確認できます。">
   <meta property="og:url" content="https://libcheck.app/guide/barcode">
   <meta property="og:image" content="https://libcheck.app/og-image.png">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/guide/guide.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://libcheck.app/"}, {"@type": "ListItem", "position": 2, "name": "本のバーコードを読むだけで、図書館の予約可否を確認する"}]}, {"@type": "Article", "headline": "本のバーコードを読むだけで、図書館の予約可否を確認する", "description": "本の裏表紙のバーコード（ISBN）をスマホで読み取るだけで、登録した図書館で借りられるか・予約できるかを確認する方法と、結果の見方を説明します。", "mainEntityOfPage": "https://libcheck.app/guide/barcode", "datePublished": "2026-10-10", "dateModified": "2026-10-10", "inLanguage": "ja", "image": "https://libcheck.app/og-image.png", "author": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}, "publisher": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://libcheck.app/"}, {"@type": "ListItem", "position": 2, "name": "図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる"}]}, {"@type": "Article", "headline": "図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる", "description": "ISBN（本の裏表紙のバーコード）で、図書館に本があるか・借りられるか・予約できるかを調べる方法。スマホでバーコードを読むだけで、登録した複数の図書館をまとめて確認できます。", "mainEntityOfPage": "https://libcheck.app/guide/barcode", "datePublished": "2026-10-10", "dateModified": "2026-12-13", "inLanguage": "ja", "image": "https://libcheck.app/og-image.png", "author": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}, "publisher": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}}]}</script>
 </head>
 <body>
   <header class="site-header"><a href="/">LibCheck</a></header>
@@ -26,16 +26,20 @@
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
         <li><a href="/">トップ</a></li>
-        <li aria-current="page">本のバーコードを読むだけで、図書館の予約可否を確認する</li>
+        <li aria-current="page">図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる</li>
       </ol>
     </nav>
     <article>
-      <h1>本のバーコードを読むだけで、図書館の予約可否を確認する</h1>
+      <h1>図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる</h1>
 
       <p class="lead">図書館のサイトで本を探すには、書名を入力して、図書館ごとに結果を確かめる必要があります。LibCheck では、本のバーコードを読み取るだけで、登録した図書館すべての貸出状況をまとめて確認できます。</p>
 
       <h2>本のバーコード（ISBN）とは</h2>
       <p>本の裏表紙にあるバーコードには、その本を表す ISBN（国際標準図書番号）が入っています。日本の本の多くはバーコードが上下2段になっていて、上の段が「978」（一部は「979」）で始まる13桁の ISBN、下の段は価格や分類を表すコードです。LibCheck が使うのは上の段です。</p>
+
+      <h2>ISBN で調べるメリット</h2>
+      <p>書名で探すと、同じ題名の別の本や、版・出版社の違う本が混ざることがあります。ISBN は本ごとに決まった番号なので、手元の本とまったく同じ本が図書館にあるかを、迷わずに確かめられます。</p>
+      <p>LibCheck が調べられるのは ISBN からだけです。書名や著者名から探したいときは、各図書館の公式サイトで探してください。</p>
 
       <h2>読み取り方</h2>
       <ol class="steps">
@@ -78,7 +82,7 @@
       <h2 id="related-heading">ほかの使い方ガイド</h2>
       <ul>
           <li><a href="/guide/bookstore.html">本屋で見つけた本が、図書館で借りられるか調べる</a></li>
-          <li><a href="/guide/nearby-libraries.html">近くの図書館をまとめて登録して、一度に確認する</a></li>
+          <li><a href="/guide/nearby-libraries.html">複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録</a></li>
       </ul>
     </section>
   </main>

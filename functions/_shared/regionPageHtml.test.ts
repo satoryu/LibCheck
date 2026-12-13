@@ -137,7 +137,8 @@ describe('renderTopRootHtml', () => {
   it('アプリの説明と、都道府県一覧・47都道府県へのリンクを含む', () => {
     const html = renderTopRootHtml();
 
-    expect(html).toContain('<h1>LibCheck</h1>');
+    // #197: アプリ名だけでなく、何ができるかを h1 に添える。
+    expect(html).toContain('<h1>LibCheck — 本のバーコードで図書館の予約可否を確認</h1>');
     expect(html).toContain(`<a href="${regionPath()}">`);
     expect(html.match(/<a href="\/library\/add\/[^"]+">/g)).toHaveLength(47);
     expect(html).not.toContain('蔵書検索');

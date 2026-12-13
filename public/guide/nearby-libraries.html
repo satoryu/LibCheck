@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>近くの複数の図書館をまとめて登録して一度に確認する — LibCheck</title>
-  <meta name="description" content="自宅の近くと職場の近く、隣の市の図書館など、使える図書館をまとめて登録すれば、本のバーコードを1回読み取るだけで全部の図書館の貸出状況を確認できます。">
+  <title>複数の図書館をISBNで横断して調べる｜近くの図書館をまとめて登録 — LibCheck</title>
+  <meta name="description" content="自宅と職場の近く、隣の市など、使える図書館を登録しておけば、本のバーコード（ISBN）を1回読むだけで、全部の図書館を横断して貸出状況を確認できます。市区町村をまたいで登録できます。">
   <!-- 使い方ガイド（#184）。canonical は拡張子なしの URL（本番の Pages は .html を 308 で転送する）。 -->
   <link rel="canonical" href="https://libcheck.app/guide/nearby-libraries">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <meta name="theme-color" content="#00796B">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="LibCheck">
-  <meta property="og:title" content="近くの複数の図書館をまとめて登録して一度に確認する — LibCheck">
-  <meta property="og:description" content="自宅の近くと職場の近く、隣の市の図書館など、使える図書館をまとめて登録すれば、本のバーコードを1回読み取るだけで全部の図書館の貸出状況を確認できます。">
+  <meta property="og:title" content="複数の図書館をISBNで横断して調べる｜近くの図書館をまとめて登録 — LibCheck">
+  <meta property="og:description" content="自宅と職場の近く、隣の市など、使える図書館を登録しておけば、本のバーコード（ISBN）を1回読むだけで、全部の図書館を横断して貸出状況を確認できます。市区町村をまたいで登録できます。">
   <meta property="og:url" content="https://libcheck.app/guide/nearby-libraries">
   <meta property="og:image" content="https://libcheck.app/og-image.png">
   <meta property="og:locale" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/guide/guide.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://libcheck.app/"}, {"@type": "ListItem", "position": 2, "name": "近くの図書館をまとめて登録して、一度に確認する"}]}, {"@type": "Article", "headline": "近くの図書館をまとめて登録して、一度に確認する", "description": "自宅の近くと職場の近く、隣の市の図書館など、使える図書館をまとめて登録すれば、本のバーコードを1回読み取るだけで全部の図書館の貸出状況を確認できます。", "mainEntityOfPage": "https://libcheck.app/guide/nearby-libraries", "datePublished": "2026-10-10", "dateModified": "2026-10-10", "inLanguage": "ja", "image": "https://libcheck.app/og-image.png", "author": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}, "publisher": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://libcheck.app/"}, {"@type": "ListItem", "position": 2, "name": "複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録"}]}, {"@type": "Article", "headline": "複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録", "description": "自宅と職場の近く、隣の市など、使える図書館を登録しておけば、本のバーコード（ISBN）を1回読むだけで、全部の図書館を横断して貸出状況を確認できます。市区町村をまたいで登録できます。", "mainEntityOfPage": "https://libcheck.app/guide/nearby-libraries", "datePublished": "2026-10-10", "dateModified": "2026-12-13", "inLanguage": "ja", "image": "https://libcheck.app/og-image.png", "author": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}, "publisher": {"@type": "Organization", "name": "LibCheck", "url": "https://libcheck.app/"}}]}</script>
 </head>
 <body>
   <header class="site-header"><a href="/">LibCheck</a></header>
@@ -26,11 +26,11 @@
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
         <li><a href="/">トップ</a></li>
-        <li aria-current="page">近くの図書館をまとめて登録して、一度に確認する</li>
+        <li aria-current="page">複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録</li>
       </ol>
     </nav>
     <article>
-      <h1>近くの図書館をまとめて登録して、一度に確認する</h1>
+      <h1>複数の図書館を ISBN で横断して調べる — 近くの図書館をまとめて登録</h1>
 
       <p class="lead">自宅の近くの図書館、職場や学校の近くの図書館、隣の市の図書館――使える図書館がいくつもあると、どこに本があるかを1館ずつ調べるのは大変です。LibCheck では、使う図書館をまとめて登録しておけば、バーコードを1回読み取るだけで全部の図書館の状況がわかります。</p>
 
@@ -39,6 +39,10 @@
 
       <h2>1回の読み取りで、全部の図書館を確認</h2>
       <p>本のバーコードを読み取ると、登録したすべての図書館の状況が一覧で表示されます。どの図書館なら今すぐ借りられるか、どこなら予約できるかを見比べて、行きやすい図書館を選べます。</p>
+
+      <h2>一般的な横断検索との違い</h2>
+      <p>図書館の横断検索サービスの多くは、書名やキーワードを入れて、複数の図書館の所蔵を一度に探すものです。LibCheck は、本の ISBN を使って、あらかじめ登録した図書館を横断して調べます。手元にある本や、書店で見つけた本が、いつも使う図書館で借りられるかを確かめるのに向いています。</p>
+      <p>書名やキーワードから本を探したいときは、<a href="https://calil.jp/">カーリル</a>などの横断検索サービスや、各図書館の公式サイトを使ってください。</p>
 
       <h2>どの端末でも同じ内容</h2>
       <p>登録した図書館と検索履歴は、ログインしているアカウントに保存されます。スマホで登録した図書館を、パソコンからもそのまま使えます。</p>
@@ -60,7 +64,7 @@
       <h2 id="related-heading">ほかの使い方ガイド</h2>
       <ul>
           <li><a href="/guide/bookstore.html">本屋で見つけた本が、図書館で借りられるか調べる</a></li>
-          <li><a href="/guide/barcode.html">本のバーコードを読むだけで、図書館の予約可否を確認する</a></li>
+          <li><a href="/guide/barcode.html">図書館の本を ISBN で調べる — バーコードを読むだけで予約可否がわかる</a></li>
       </ul>
     </section>
   </main>

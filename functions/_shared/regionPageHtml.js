@@ -155,7 +155,7 @@ export function renderRootHtml(content) {
 export function renderTopRootHtml() {
   const index = buildPrefectureIndexContent();
   return main(
-    '<h1>LibCheck</h1>' +
+    '<h1>LibCheck — 本のバーコードで図書館の予約可否を確認</h1>' +
       '<p>本のバーコードを読み取るだけで、登録した図書館で借りられるか・予約できるかをまとめて確認できるアプリです。</p>' +
       renderGuideLinks() +
       '<h2>対応している図書館を地域から探す</h2>' +
