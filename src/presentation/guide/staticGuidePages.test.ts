@@ -118,16 +118,24 @@ describe('public/guide/*.html', () => {
   describe('#197: 検索される語（ISBN・横断）に向けて足した節', () => {
     const h2s = (slug: string) =>
       [...load(slug).querySelectorAll('article h2')].map((h) => h.textContent?.trim());
-    const sectionText = (slug: string, heading: string) => {
+    /** 見出し `heading` の h2 から、次の h2 の手前までの要素（その節の本文）。 */
+    const sectionBody = (slug: string, heading: string): Element[] => {
       const h2 = [...load(slug).querySelectorAll('article h2')].find(
         (h) => h.textContent?.trim() === heading,
       );
-      let text = '';
+      expect(h2, `h2「${heading}」がない`).toBeDefined();
+      const body: Element[] = [];
       for (let el = h2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
-        text += el.textContent ?? '';
+        body.push(el);
       }
-      return text;
+      return body;
     };
+    const sectionText = (slug: string, heading: string) =>
+      sectionBody(slug, heading).map((el) => el.textContent ?? '').join('');
+    const sectionLinks = (slug: string, heading: string) =>
+      sectionBody(slug, heading).flatMap((el) =>
+        [...el.querySelectorAll('a')].map((a) => a.getAttribute('href')),
+      );
 
     it('barcode: 「本のバーコード（ISBN）とは」の次に「ISBN で調べるメリット」を置き、ISBN からしか調べられないことを書く', () => {
       const list = h2s('barcode');
@@ -140,15 +148,7 @@ describe('public/guide/*.html', () => {
       expect(list[list.indexOf('1回の読み取りで、全部の図書館を確認') + 1]).toBe(
         '一般的な横断検索との違い',
       );
-      const doc = load('nearby-libraries');
-      const h2 = [...doc.querySelectorAll('article h2')].find(
-        (h) => h.textContent?.trim() === '一般的な横断検索との違い',
-      );
-      const links: string[] = [];
-      for (let el = h2?.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
-        el.querySelectorAll('a').forEach((a) => links.push(a.getAttribute('href') ?? ''));
-      }
-      expect(links).toContain('https://calil.jp/');
+      expect(sectionLinks('nearby-libraries', '一般的な横断検索との違い')).toContain('https://calil.jp/');
       expect(sectionText('nearby-libraries', '一般的な横断検索との違い')).toContain(
         '書名やキーワードから本を探したいとき',
       );
