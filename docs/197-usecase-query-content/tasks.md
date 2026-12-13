@@ -22,12 +22,12 @@ TDD で進める（失敗するテストを先に書く → 実装 → リファ
 
 ## 3. トップページ
 
-- [ ] `regionPageHtml.test.ts` の h1 の期待値を変えて失敗させる → `renderTopRootHtml()` を直して通す
-- [ ] `index.html` の title・og:title・description・og:description・JSON-LD の description を直す（`index.html` を読んで検証するテストがあれば先に期待値を変える）
+- [x] `regionPageHtml.test.ts` の h1 の期待値を変えて失敗させる → `renderTopRootHtml()` を直して通す
+- [x] `index.html` の title・og:title・description・og:description・JSON-LD の description を直す（`index.html` を読んで検証するテストがあれば先に期待値を変える）
 
 ## 4. sitemap
 
-- [ ] sitemap の生成スクリプトを実行し、差分があれば `public/sitemap.xml` を更新する
+- [x] sitemap の生成スクリプトを実行し、差分があれば `public/sitemap.xml` を更新する（lastmod は全ページ共通で作られるため（#194）、スクリプトで作り直さず、変えた3ページの lastmod だけを 2026-12-13 に直した）
 
 ## 5. 全体確認
 
