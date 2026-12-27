@@ -741,25 +741,26 @@ describe('未ログインでの表示（#159）', () => {
   });
 });
 
-describe('検索フロー内の移動（#199）', () => {
-  const results: BookAvailability[] = [
-    {
-      isbn: '9784123456789',
-      libraryStatuses: {
-        Tokyo_Minato: {
-          systemId: 'Tokyo_Minato',
-          status: AvailabilityStatus.available,
-          libKeyStatuses: { みなと: '貸出可' },
-        },
+/** #199 のテストで使う、ログイン中に1館で貸出可の結果。 */
+const availableResults: BookAvailability[] = [
+  {
+    isbn: '9784123456789',
+    libraryStatuses: {
+      Tokyo_Minato: {
+        systemId: 'Tokyo_Minato',
+        status: AvailabilityStatus.available,
+        libKeyStatuses: { みなと: '貸出可' },
       },
     },
-  ];
+  },
+];
 
+describe('検索フロー内の移動（#199）', () => {
   // 起点 → 結果 の履歴から始め、移動のあと1つ戻ると起点に着くこと
   // ＝ 検索フロー内の移動が履歴を積み足していないことを確かめる。
   test('「別の本をスキャンする」のあと戻ると、結果画面ではなくホームに戻る', async () => {
     const { user, router } = renderSubject({
-      libraryRepo: new FakeLibraryRepository(results),
+      libraryRepo: new FakeLibraryRepository(availableResults),
       registeredRepo: new FakeRegisteredLibraryRepository([library1]),
       source: 'scan',
       from: '/',
@@ -777,7 +778,7 @@ describe('検索フロー内の移動（#199）', () => {
 
   test('「別の本を検索する」のあと戻ると、結果画面ではなく検索履歴に戻る', async () => {
     const { user, router } = renderSubject({
-      libraryRepo: new FakeLibraryRepository(results),
+      libraryRepo: new FakeLibraryRepository(availableResults),
       registeredRepo: new FakeRegisteredLibraryRepository([library1]),
       from: '/history',
     });
@@ -794,22 +795,9 @@ describe('検索フロー内の移動（#199）', () => {
 });
 
 describe('下部メニュー（#199）', () => {
-  const results: BookAvailability[] = [
-    {
-      isbn: '9784123456789',
-      libraryStatuses: {
-        Tokyo_Minato: {
-          systemId: 'Tokyo_Minato',
-          status: AvailabilityStatus.available,
-          libKeyStatuses: { みなと: '貸出可' },
-        },
-      },
-    },
-  ];
-
   test('ログイン中は下部メニューを出し、どのタブも選択せず、「履歴」で検索履歴に移る', async () => {
     const { user, router } = renderSubject({
-      libraryRepo: new FakeLibraryRepository(results),
+      libraryRepo: new FakeLibraryRepository(availableResults),
       registeredRepo: new FakeRegisteredLibraryRepository([library1]),
       source: 'scan',
     });
@@ -836,7 +824,7 @@ describe('下部メニュー（#199）', () => {
       destroy: async () => {},
     };
     renderSubject({
-      libraryRepo: new FakeLibraryRepository(results),
+      libraryRepo: new FakeLibraryRepository(availableResults),
       registeredRepo: new FakeRegisteredLibraryRepository([library1]),
       authUser: null,
       sessionApi: session,
