@@ -29,9 +29,9 @@
 
 ## 4. 確認
 
-- [ ] `npm test`
-- [ ] `npx tsc -b`
-- [ ] `npm run build`
+- [x] `npm test`
+- [x] `npx tsc -b`
+- [x] `npm run build`
 - [ ] ブラウザ（Playwright、390×844）で AC1〜AC8 を確かめる。スキャンは擬似カメラで行い、直接 URL を開く場合も含める
 
 ## 5. PR・レビュー・リリース
