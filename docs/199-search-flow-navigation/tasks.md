@@ -5,7 +5,7 @@
 - [x] Issue #199 を作る
 - [x] ブランチ `feature/199-search-flow-navigation` を作る
 - [x] requirements / design / tasks を書く
-- [ ] ユーザーの承認をもらう
+- [x] ユーザーの承認をもらう（2026-12-27）
 
 ## 1. 検索フロー内の移動を replace にする（FR1〜FR4）
 
@@ -32,7 +32,7 @@
 - [x] `npm test`
 - [x] `npx tsc -b`
 - [x] `npm run build`
-- [ ] ブラウザ（Playwright、390×844）で AC1〜AC8 を確かめる。スキャンは擬似カメラで行い、直接 URL を開く場合も含める
+- [x] ブラウザ（Playwright、390×844）で AC1〜AC8 を確かめる。スキャンは擬似カメラで行い、直接 URL を開く場合も含める
 
 ## 5. PR・レビュー・リリース
 
