@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 
 import { makeFakeDeps, renderRouteWithProviders } from '@/test/testUtils';
 import type { Library } from '@/domain/models/library';
@@ -36,6 +36,13 @@ describe('IsbnInputPage', () => {
     renderRouteWithProviders('/isbn-input');
 
     expect(await screen.findByText('ISBN入力')).toBeInTheDocument();
+  });
+
+  it('下部メニューを出さない（#199）', async () => {
+    renderRouteWithProviders('/isbn-input');
+
+    expect(await screen.findByText('ISBN入力')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 
   it('初期状態で検索ボタンが無効', async () => {
@@ -152,5 +159,39 @@ describe('IsbnInputPage', () => {
     await user.click(await screen.findByRole('button', { name: '検索する' }));
 
     expect(await screen.findByText('ISBN: 9784873117584')).toBeInTheDocument();
+  });
+});
+
+describe('IsbnInputPage 検索フロー内の移動（#199）', () => {
+  // 起点（ホーム）→ ISBN入力 の履歴から始め、移動のあと1つ戻ると起点に着くこと
+  // ＝ 検索フロー内の移動が履歴を積み足していないことを確かめる。
+  it('検索のあと戻ると、ISBN入力ではなく起点に戻る', async () => {
+    const { user, router } = renderRouteWithProviders(['/', '/isbn-input']);
+
+    await user.type(await screen.findByRole('textbox'), '9784873117584');
+    await user.click(screen.getByRole('button', { name: '検索する' }));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/result/9784873117584');
+    });
+    expect(router.state.location.search).toBe('?source=isbn');
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  it('スキャンへ移ったあと戻ると、ISBN入力ではなく起点に戻る', async () => {
+    const { user, router } = renderRouteWithProviders(['/', '/isbn-input']);
+
+    await user.click(
+      await screen.findByRole('button', { name: 'バーコードスキャンへ' }),
+    );
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/scan');
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
   });
 });

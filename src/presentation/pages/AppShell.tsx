@@ -1,35 +1,11 @@
-import { useLocation, useNavigate, Outlet } from 'react-router-dom';
-import {
-  AppBar,
-  Box,
-  BottomNavigation,
-  BottomNavigationAction,
-  Paper,
-  Toolbar,
-  Typography,
-} from '@mui/material';
-import HomeIcon from '@mui/icons-material/Home';
-import LocalLibraryIcon from '@mui/icons-material/LocalLibrary';
-import HistoryIcon from '@mui/icons-material/History';
+import { useLocation, Outlet } from 'react-router-dom';
+import { AppBar, Box, Toolbar, Typography } from '@mui/material';
 import WifiOffIcon from '@mui/icons-material/WifiOff';
 
 import { useOnlineStatus } from '@/presentation/hooks/useOnlineStatus';
 import { usePendingScanProcessor } from '@/presentation/hooks/usePendingScanProcessor';
+import { AppBottomNavigation, TABS, resolveCurrentIndex } from '@/presentation/widgets/AppBottomNavigation';
 import { AuthButton } from '@/presentation/widgets/AuthButton';
-
-interface TabDefinition {
-  readonly label: string;
-  readonly path: string;
-  readonly icon: React.ReactNode;
-  /** 上部バーに表示するタイトル。 */
-  readonly title: string;
-}
-
-const TABS: readonly TabDefinition[] = [
-  { label: 'ホーム', path: '/', icon: <HomeIcon />, title: 'LibCheck' },
-  { label: '図書館', path: '/library', icon: <LocalLibraryIcon />, title: '登録図書館' },
-  { label: '履歴', path: '/history', icon: <HistoryIcon />, title: '検索履歴' },
-];
 
 /**
  * 3つのタブ（ホーム・図書館・履歴）を持つシェル。
@@ -39,7 +15,6 @@ const TABS: readonly TabDefinition[] = [
  * の移植 + 共通上部バーの追加。
  */
 export function AppShell(): React.ReactElement {
-  const navigate = useNavigate();
   const location = useLocation();
   const isOnline = useOnlineStatus();
   // 保留スキャン（#144）の自動検索。タブ配下のどの画面にいても復帰を拾える
@@ -47,7 +22,7 @@ export function AppShell(): React.ReactElement {
   usePendingScanProcessor();
 
   const currentIndex = resolveCurrentIndex(location.pathname);
-  const title = TABS[currentIndex]?.title ?? 'LibCheck';
+  const title = currentIndex === null ? 'LibCheck' : TABS[currentIndex].title;
   // 図書館・履歴タブは #143 でオフライン時も前回取得分を表示できるようにしたため、
   // それがキャッシュであることが分かるようメッセージを補足する。
   const offlineMessage =
@@ -84,42 +59,7 @@ export function AppShell(): React.ReactElement {
         )}
       </AppBar>
       <Outlet />
-      <Paper
-        sx={{ position: 'fixed', bottom: 0, left: 0, right: 0 }}
-        elevation={3}
-      >
-        <BottomNavigation
-          showLabels
-          value={currentIndex}
-          onChange={(_event, newIndex: number) => {
-            const tab = TABS[newIndex];
-            if (tab) {
-              navigate(tab.path);
-            }
-          }}
-        >
-          {TABS.map((tab) => (
-            <BottomNavigationAction
-              key={tab.path}
-              label={tab.label}
-              icon={tab.icon}
-            />
-          ))}
-        </BottomNavigation>
-      </Paper>
+      <AppBottomNavigation />
     </Box>
   );
-}
-
-function resolveCurrentIndex(pathname: string): number {
-  if (pathname === '/' || pathname === '') {
-    return 0;
-  }
-  if (pathname.startsWith('/library')) {
-    return 1;
-  }
-  if (pathname.startsWith('/history')) {
-    return 2;
-  }
-  return 0;
 }

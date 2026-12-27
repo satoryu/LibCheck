@@ -107,6 +107,13 @@ describe('BarcodeScannerPage', () => {
     expect(await screen.findByText('バーコードスキャン')).toBeInTheDocument();
   });
 
+  test('下部メニューを出さない（#199）', async () => {
+    renderRouteWithProviders('/scan');
+
+    expect(await screen.findByText('バーコードスキャン')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
   test('「ISBNを手動入力する」ボタンタップで/isbn-inputへ遷移する', async () => {
     const { user } = renderRouteWithProviders('/scan');
 
@@ -432,5 +439,60 @@ describe('BarcodeScannerPage トーチ対応端末での停止（#175）', () =>
     await act(() => unhandled.flush());
     expect(stopCalls).toBe(1);
     expect(unhandled.reasons).toEqual([]);
+  });
+});
+
+describe('BarcodeScannerPage 検索フロー内の移動（#199）', () => {
+  let originalMediaDevices: PropertyDescriptor | undefined;
+
+  beforeEach(() => {
+    originalMediaDevices = Object.getOwnPropertyDescriptor(
+      navigator,
+      'mediaDevices',
+    );
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia: () => Promise.resolve({}) },
+    });
+    zxingMock.controls.switchTorch = undefined;
+    zxingMock.startError = undefined;
+    zxingMock.decodeCallback = undefined;
+  });
+
+  afterEach(() => {
+    zxingMock.decodeCallback = undefined;
+    if (originalMediaDevices) {
+      Object.defineProperty(navigator, 'mediaDevices', originalMediaDevices);
+    } else {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      delete (navigator as any).mediaDevices;
+    }
+  });
+
+  test('読み取り成功のあと戻ると、スキャン画面ではなく起点に戻る', async () => {
+    const { router } = renderRouteWithProviders(['/', '/scan']);
+
+    await decode('9784003101018');
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/result/9784003101018');
+    });
+    expect(router.state.location.search).toBe('?source=scan');
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  test('手動入力へ移ったあと戻ると、スキャン画面ではなく起点に戻る', async () => {
+    const { user, router } = renderRouteWithProviders(['/', '/scan']);
+
+    await user.click(await screen.findByText('ISBNを手動入力する'));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/isbn-input');
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
   });
 });
