@@ -37,7 +37,7 @@ TDD で進める（失敗するテストを先に書く → 実装 → リファ
 
 ## 6. PR・レビュー・リリース
 
-- [ ] PR を作成し、セルフレビューを PR に書く
-- [ ] `scripts/watch-pr.sh <PR> && gh pr merge <PR> --squash --delete-branch`
-- [ ] 本番デプロイを `gh run watch` で見届け、`scripts/smoke.sh` が全部通ることを確認する
-- [ ] 本番の配信 HTML で AC1〜AC4 を確認し、結果とリリース日を PR / #197 に記録する
+- [x] PR を作成し、セルフレビューを PR に書く
+- [x] `scripts/watch-pr.sh <PR> && gh pr merge <PR> --squash --delete-branch`
+- [x] 本番デプロイを `gh run watch` で見届け、`scripts/smoke.sh` が全部通ることを確認する
+- [x] 本番の配信 HTML で AC1〜AC4 を確認し、結果とリリース日を PR / #197 に記録する

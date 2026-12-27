@@ -36,10 +36,10 @@
 
 ## 5. PR・レビュー・リリース
 
-- [ ] PR を作る
-- [ ] セルフレビューを PR に書く
-- [ ] `scripts/watch-pr.sh <PR> && gh pr merge <PR> --squash --delete-branch`
-- [ ] デプロイを `gh run watch` で見届ける
-- [ ] `scripts/smoke.sh` が全項目通る
-- [ ] 本番で AC を確かめ、結果を PR と Issue に書く
-- [ ] #197 の `tasks.md` の「6. PR・レビュー・リリース」のチェックを付ける（前回の積み残し）
+- [x] PR を作る
+- [x] セルフレビューを PR に書く
+- [x] `scripts/watch-pr.sh <PR> && gh pr merge <PR> --squash --delete-branch`
+- [x] デプロイを `gh run watch` で見届ける
+- [x] `scripts/smoke.sh` が全項目通る
+- [x] 本番で AC を確かめ、結果を PR と Issue に書く
+- [x] #197 の `tasks.md` の「6. PR・レビュー・リリース」のチェックを付ける（前回の積み残し）
