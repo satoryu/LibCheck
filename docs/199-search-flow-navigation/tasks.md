@@ -17,9 +17,9 @@
 
 ## 2. 下部メニューを切り出す（NFR1）
 
-- [ ] `AppBottomNavigation` を作り、`AppShell` から `TABS`・`resolveCurrentIndex` を移す
-- [ ] `AppShell` の既存テストが通ることを確かめる
-- [ ] 失敗するテストを書く: どのタブにも当たらないパスでは選択中のタブが無い
+- [x] `AppBottomNavigation` を作り、`AppShell` から `TABS`・`resolveCurrentIndex` を移す
+- [x] `AppShell` の既存テストが通ることを確かめる
+- [x] 失敗するテストを書く: どのタブにも当たらないパスでは選択中のタブが無い
 
 ## 3. 検索結果画面に下部メニューを出す（FR5〜FR7、NFR2）
 
