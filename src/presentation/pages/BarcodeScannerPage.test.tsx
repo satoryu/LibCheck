@@ -107,6 +107,13 @@ describe('BarcodeScannerPage', () => {
     expect(await screen.findByText('バーコードスキャン')).toBeInTheDocument();
   });
 
+  test('下部メニューを出さない（#199）', async () => {
+    renderRouteWithProviders('/scan');
+
+    expect(await screen.findByText('バーコードスキャン')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
   test('「ISBNを手動入力する」ボタンタップで/isbn-inputへ遷移する', async () => {
     const { user } = renderRouteWithProviders('/scan');
 

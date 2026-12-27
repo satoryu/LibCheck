@@ -38,6 +38,13 @@ describe('IsbnInputPage', () => {
     expect(await screen.findByText('ISBN入力')).toBeInTheDocument();
   });
 
+  it('下部メニューを出さない（#199）', async () => {
+    renderRouteWithProviders('/isbn-input');
+
+    expect(await screen.findByText('ISBN入力')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
   it('初期状態で検索ボタンが無効', async () => {
     renderRouteWithProviders('/isbn-input');
 

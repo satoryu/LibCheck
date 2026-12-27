@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 
 import { AvailabilityStatus } from '@/domain/models/availabilityStatus';
 import type { BookAvailability } from '@/domain/models/bookAvailability';
@@ -790,5 +790,64 @@ describe('検索フロー内の移動（#199）', () => {
     await act(() => router.navigate(-1));
 
     expect(router.state.location.pathname).toBe('/history');
+  });
+});
+
+describe('下部メニュー（#199）', () => {
+  const results: BookAvailability[] = [
+    {
+      isbn: '9784123456789',
+      libraryStatuses: {
+        Tokyo_Minato: {
+          systemId: 'Tokyo_Minato',
+          status: AvailabilityStatus.available,
+          libKeyStatuses: { みなと: '貸出可' },
+        },
+      },
+    },
+  ];
+
+  test('ログイン中は下部メニューを出し、どのタブも選択せず、「履歴」で検索履歴に移る', async () => {
+    const { user, router } = renderSubject({
+      libraryRepo: new FakeLibraryRepository(results),
+      registeredRepo: new FakeRegisteredLibraryRepository([library1]),
+      source: 'scan',
+    });
+
+    const nav = await screen.findByRole('navigation', { name: 'メインメニュー' });
+    const tabs = within(nav).getAllByRole('button');
+    expect(tabs.map((tab) => tab.textContent)).toEqual(['ホーム', '図書館', '履歴']);
+    expect(tabs.filter((tab) => tab.classList.contains('Mui-selected'))).toEqual([]);
+    // 最下部の「別の本をスキャンする」と同時に表示される。
+    expect(await screen.findByText('別の本をスキャンする')).toBeInTheDocument();
+
+    await user.click(within(nav).getByRole('button', { name: '履歴' }));
+
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/history');
+    });
+  });
+
+  test('未ログインでは下部メニューを出さない（復元中も出さない）', async () => {
+    let finishRestore: (user: User | null) => void = () => {};
+    const session: SessionApi = {
+      restore: () => new Promise((r) => (finishRestore = r)),
+      create: async () => {},
+      destroy: async () => {},
+    };
+    renderSubject({
+      libraryRepo: new FakeLibraryRepository(results),
+      registeredRepo: new FakeRegisteredLibraryRepository([library1]),
+      authUser: null,
+      sessionApi: session,
+    });
+
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+
+    await act(async () => finishRestore(null));
+
+    expect(await screen.findByText(/ログインして図書館を登録すると/)).toBeInTheDocument();
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
   });
 });

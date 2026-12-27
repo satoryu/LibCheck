@@ -38,6 +38,7 @@ import { useSearchHistoryMutations } from '@/presentation/hooks/useSearchHistory
 import { useSearchFlowNavigation } from '@/presentation/hooks/useSearchFlowNavigation';
 import { sortLibrariesByAvailability } from '@/presentation/utils/sortLibrariesByAvailability';
 import { KC_MONO, KC_COLORS } from '@/presentation/theme/tokens';
+import { AppBottomNavigation } from '@/presentation/widgets/AppBottomNavigation';
 import { BookMetadataCard } from '@/presentation/widgets/BookMetadataCard';
 import { LibraryAvailabilityCard } from '@/presentation/widgets/LibraryAvailabilityCard';
 import { SubPageAppBar } from '@/presentation/widgets/SubPageAppBar';
@@ -472,11 +473,16 @@ export function BookSearchResultPage(): JSX.Element {
     if (user === null) return <PublicResultPreview isbn={isbn} />;
     return <AuthenticatedResult isbn={isbn} isScan={isScan} />;
   };
+  // ログイン中だけ下部メニューを出す（#199）。続けて調べたあと、ここから直接
+  // 検索履歴などへ移れる。下部メニューは固定表示なので、最下部のボタンが
+  // 隠れないよう AppShell と同じ下余白を付ける。
+  const showBottomNavigation = !isRestoring && user !== null;
 
   return (
-    <Box sx={{ minHeight: '100vh' }}>
+    <Box sx={{ minHeight: '100vh', pb: showBottomNavigation ? 7 : 0 }}>
       <SubPageAppBar title="検索結果" />
       {renderBody()}
+      {showBottomNavigation && <AppBottomNavigation />}
     </Box>
   );
 }
