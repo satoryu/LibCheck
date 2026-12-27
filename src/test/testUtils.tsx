@@ -220,13 +220,23 @@ export interface RenderRouteOptions {
   sessionApi?: SessionApi;
 }
 
+export interface RenderRouteResult extends RenderWithProvidersResult {
+  /** 履歴の検証用（`router.navigate(-1)` で戻る、`router.state.location` を読む）。 */
+  router: ReturnType<typeof createMemoryRouter>;
+}
+
+/**
+ * `routes` を描画する。`route` に配列を渡すと、その履歴を持った状態
+ * （最後の要素が現在の画面）で始まる。
+ */
 export function renderRouteWithProviders(
-  route: string,
+  route: string | readonly string[],
   options?: RenderRouteOptions,
-): RenderWithProvidersResult {
+): RenderRouteResult {
   const deps = options?.deps ?? makeFakeDeps();
   const queryClient = options?.queryClient ?? makeTestQueryClient();
-  const router = createMemoryRouter(routes, { initialEntries: [route] });
+  const initialEntries = typeof route === "string" ? [route] : [...route];
+  const router = createMemoryRouter(routes, { initialEntries });
 
   const result = render(
     <DependenciesProvider value={deps}>
@@ -249,5 +259,6 @@ export function renderRouteWithProviders(
     user: userEvent.setup(),
     deps,
     queryClient,
+    router,
   };
 }

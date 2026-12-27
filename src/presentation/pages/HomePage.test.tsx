@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, it, expect } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { onlineManager } from '@tanstack/react-query';
 
 import { makeFakeDeps, renderRouteWithProviders } from '@/test/testUtils';
@@ -149,5 +149,26 @@ describe('HomePage 保留中の検索（#144）', () => {
       expect(screen.queryByText(/保留中の検索/)).not.toBeInTheDocument();
     });
     expect(await deps.pendingScanRepository.getAll()).toHaveLength(0);
+  });
+});
+
+describe('HomePage 検索フローに入る遷移（#199）', () => {
+  // 検索フローに入る遷移は履歴を積み足す（push）。戻るとホームに戻れること。
+  it.each([
+    ['バーコードでスキャン', '/scan'],
+    ['ISBNを入力', '/isbn-input'],
+  ])('「%s」で移ったあと戻るとホームに戻る', async (label, path) => {
+    const { user, router } = renderRouteWithProviders('/', {
+      deps: depsWithRegistered([sampleLibrary]),
+    });
+
+    await user.click(await screen.findByText(label));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe(path);
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
   });
 });

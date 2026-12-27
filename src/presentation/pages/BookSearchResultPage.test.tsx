@@ -135,12 +135,15 @@ interface SubjectOptions {
   metadataRepo?: BookMetadataRepository;
   isbn?: string;
   source?: string;
+  /** 検索フローに入る前の画面（起点）。指定すると、起点 → 結果 の履歴で始める。 */
+  from?: string;
 }
 
 function renderSubject(opts: SubjectOptions) {
   const isbn = opts.isbn ?? '9784123456789';
   const query = opts.source !== undefined ? `?source=${opts.source}` : '';
-  return renderRouteWithProviders(`/result/${isbn}${query}`, {
+  const resultPath = `/result/${isbn}${query}`;
+  return renderRouteWithProviders(opts.from !== undefined ? [opts.from, resultPath] : resultPath, {
     deps: makeFakeDeps({
       libraryRepository: opts.libraryRepo,
       registeredLibraryRepository: opts.registeredRepo,
@@ -735,5 +738,57 @@ describe('未ログインでの表示（#159）', () => {
     expect(await screen.findByText('貸出可能')).toBeInTheDocument();
     expect(screen.getByText('港区立みなと図書館')).toBeInTheDocument();
     expect(s.check).toHaveBeenCalled();
+  });
+});
+
+describe('検索フロー内の移動（#199）', () => {
+  const results: BookAvailability[] = [
+    {
+      isbn: '9784123456789',
+      libraryStatuses: {
+        Tokyo_Minato: {
+          systemId: 'Tokyo_Minato',
+          status: AvailabilityStatus.available,
+          libKeyStatuses: { みなと: '貸出可' },
+        },
+      },
+    },
+  ];
+
+  // 起点 → 結果 の履歴から始め、移動のあと1つ戻ると起点に着くこと
+  // ＝ 検索フロー内の移動が履歴を積み足していないことを確かめる。
+  test('「別の本をスキャンする」のあと戻ると、結果画面ではなくホームに戻る', async () => {
+    const { user, router } = renderSubject({
+      libraryRepo: new FakeLibraryRepository(results),
+      registeredRepo: new FakeRegisteredLibraryRepository([library1]),
+      source: 'scan',
+      from: '/',
+    });
+
+    await user.click(await screen.findByText('別の本をスキャンする'));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/scan');
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  test('「別の本を検索する」のあと戻ると、結果画面ではなく検索履歴に戻る', async () => {
+    const { user, router } = renderSubject({
+      libraryRepo: new FakeLibraryRepository(results),
+      registeredRepo: new FakeRegisteredLibraryRepository([library1]),
+      from: '/history',
+    });
+
+    await user.click(await screen.findByText('別の本を検索する'));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/isbn-input');
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/history');
   });
 });

@@ -1,9 +1,14 @@
 import { describe, expect, test } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 
 import type { SearchHistoryEntry } from '@/domain/models/searchHistoryEntry';
 import type { SearchHistoryRepository } from '@/domain/repositories/searchHistoryRepository';
-import { renderWithProviders, makeFakeDeps, FakeBookMetadataRepository } from '@/test/testUtils';
+import {
+  renderWithProviders,
+  renderRouteWithProviders,
+  makeFakeDeps,
+  FakeBookMetadataRepository,
+} from '@/test/testUtils';
 import { SearchHistoryPage } from '@/presentation/pages/SearchHistoryPage';
 
 class FakeSearchHistoryRepository implements SearchHistoryRepository {
@@ -220,5 +225,31 @@ describe('検索履歴アイテムの横スクロール対策（#153）', () => 
     const row = screen.getByTestId('search-history-row');
 
     expect(window.getComputedStyle(row).minWidth).toBe('0');
+  });
+});
+
+describe('検索履歴から結果画面への遷移（#199）', () => {
+  // 検索フローに入る遷移は履歴を積み足す（push）。戻ると検索履歴に戻れること。
+  test('項目をタップして結果画面に移ったあと戻ると検索履歴に戻る', async () => {
+    const repo = new FakeSearchHistoryRepository([
+      {
+        isbn: '9784003101018',
+        searchedAt: new Date(2026, 1, 15),
+        libraryStatuses: {},
+      },
+    ]);
+    const { user, router } = renderRouteWithProviders('/history', {
+      deps: makeFakeDeps({ searchHistoryRepository: repo }),
+      authUser: { id: 'u1', name: 'Alice' },
+    });
+
+    await user.click(await screen.findByText(/9784003101018/));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/result/9784003101018');
+    });
+
+    await act(() => router.navigate(-1));
+
+    expect(router.state.location.pathname).toBe('/history');
   });
 });

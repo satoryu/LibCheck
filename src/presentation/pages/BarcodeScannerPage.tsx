@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { enqueueSnackbar } from 'notistack';
 import { BrowserMultiFormatReader } from '@zxing/browser';
 import type { IScannerControls } from '@zxing/browser';
@@ -15,6 +14,7 @@ import { trackIsbnScanSuccess } from '@/analytics/events';
 import { interpretScannedBarcode } from '@/presentation/utils/scanInterpreter';
 import { stopScannerSafely } from '@/presentation/utils/stopScannerSafely';
 import { usePendingScanMutations } from '@/presentation/hooks/usePendingScans';
+import { useSearchFlowNavigation } from '@/presentation/hooks/useSearchFlowNavigation';
 import { CameraErrorWidget } from '@/presentation/widgets/CameraErrorWidget';
 import { CameraPermissionErrorWidget } from '@/presentation/widgets/CameraPermissionErrorWidget';
 import { ScanOverlayWidget } from '@/presentation/widgets/ScanOverlayWidget';
@@ -30,7 +30,7 @@ type CameraErrorType = 'permission' | 'error';
  * カメラ起動に失敗した場合はエラー種別に応じたウィジェットを表示する。
  */
 export function BarcodeScannerPage(): JSX.Element {
-  const navigate = useNavigate();
+  const { toIsbnInput, toResult } = useSearchFlowNavigation();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const controlsRef = useRef<IScannerControls | null>(null);
   const isProcessingRef = useRef(false);
@@ -46,7 +46,7 @@ export function BarcodeScannerPage(): JSX.Element {
   const [attempt, setAttempt] = useState(0);
 
   const goManualInput = (): void => {
-    navigate('/isbn-input', { replace: true });
+    toIsbnInput();
   };
 
   const stopCamera = (): void => {
@@ -99,7 +99,7 @@ export function BarcodeScannerPage(): JSX.Element {
         trackIsbnScanSuccess();
         navigator.vibrate?.(50);
         stopCamera();
-        navigate(`/result/${interpretation.isbn}?source=scan`);
+        toResult(interpretation.isbn, 'scan');
         return;
       }
       // ISBN以外（日本の書籍下段の価格・分類コード `192…` 等）を読み取った場合。

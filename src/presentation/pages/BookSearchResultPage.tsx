@@ -35,6 +35,7 @@ import { useBookMetadata } from '@/presentation/hooks/useBookMetadata';
 import { useOnlineStatus } from '@/presentation/hooks/useOnlineStatus';
 import { useRegisteredLibraries } from '@/presentation/hooks/useRegisteredLibraries';
 import { useSearchHistoryMutations } from '@/presentation/hooks/useSearchHistory';
+import { useSearchFlowNavigation } from '@/presentation/hooks/useSearchFlowNavigation';
 import { sortLibrariesByAvailability } from '@/presentation/utils/sortLibrariesByAvailability';
 import { KC_MONO, KC_COLORS } from '@/presentation/theme/tokens';
 import { BookMetadataCard } from '@/presentation/widgets/BookMetadataCard';
@@ -167,14 +168,14 @@ function MetadataSection({
 }
 
 function ScanAnotherButton({ isScan }: { isScan: boolean }): JSX.Element {
-  const navigate = useNavigate();
+  const { toScan, toIsbnInput } = useSearchFlowNavigation();
   return (
     <Button
       variant="outlined"
       startIcon={isScan ? <CameraAltIcon /> : <SearchIcon />}
       // 履歴に依存する navigate(-1) は直アクセス時に行き止まりになるため、
       // ラベルと一致する明示的な遷移先に移動する。
-      onClick={() => navigate(isScan ? '/scan' : '/isbn-input')}
+      onClick={isScan ? toScan : toIsbnInput}
       sx={{ width: '100%' }}
     >
       {isScan ? '別の本をスキャンする' : '別の本を検索する'}

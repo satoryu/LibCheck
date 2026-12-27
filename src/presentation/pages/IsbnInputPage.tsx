@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Typography,
   Box,
@@ -8,6 +7,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { isbnValidator } from '@/domain/utils/isbnValidator';
+import { useSearchFlowNavigation } from '@/presentation/hooks/useSearchFlowNavigation';
 import { SubPageAppBar } from '@/presentation/widgets/SubPageAppBar';
 
 /**
@@ -16,7 +16,7 @@ import { SubPageAppBar } from '@/presentation/widgets/SubPageAppBar';
  * `lib/presentation/pages/isbn_input_page.dart` の移植。
  */
 export function IsbnInputPage(): React.ReactElement {
-  const navigate = useNavigate();
+  const { toScan, toResult } = useSearchFlowNavigation();
   const theme = useTheme();
   const [value, setValue] = useState('');
 
@@ -27,11 +27,7 @@ export function IsbnInputPage(): React.ReactElement {
 
   const onSubmit = () => {
     const isbn = isbnValidator.normalizeIsbn(value);
-    navigate(`/result/${isbn}?source=isbn`);
-  };
-
-  const navigateToScan = () => {
-    navigate('/scan');
+    toResult(isbn, 'isbn');
   };
 
   return (
@@ -72,7 +68,7 @@ export function IsbnInputPage(): React.ReactElement {
         <Button
           variant="outlined"
           fullWidth
-          onClick={navigateToScan}
+          onClick={toScan}
           sx={{ mt: 1.5 }}
         >
           バーコードスキャンへ
